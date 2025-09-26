@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #4318FF;
+            --dark-blue: #1B2559;
+            --light-blue: #A3AED0;
+            --white: #FFFFFF;
+            --light-gray: #F7F7F7;
+            --secondary-gray: #EAEAEA;
+            --red: #FF0404;
+            --green: #01B574;
+            --yellow: #FFB547;
+            --dark-purple-text: #4D29EF;
+            --gauge-red: #E26868;
+            --gauge-orange: #EC9A51;
+            --gauge-green: #7CC87B;
+            --gauge-dot-color: #F8F4F4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 1440px;
+            display: flex;
+            flex-direction: row;
+            box-sizing: border-box;
+        }
+
+        .sidebar {
+            width: 96px;
+            height: 100vh;
+            background: #fff;
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0;
+            box-sizing: border-box;
+            position: sticky;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar .logo {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 24px;
+        }
+
+        .sidebar .divider {
+            width: 70px;
+            height: 1px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 71.5px;
+            margin: 24px 0;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .sidebar-menu .menu-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 26px;
+            height: 26px;
+        }
+
+        .sidebar-menu .menu-item.active {
+            opacity: 1;
+        }
+
+        .sidebar-menu .menu-item.inactive {
+            opacity: 0.2;
+        }
+
+        .sidebar-menu .menu-item.active svg {
+            color: black;
+        }
+
+        .sidebar-menu .menu-item.inactive svg {
+            color: black;
+        }
+
+        .sidebar .settings {
+            margin-top: auto;
+            margin-bottom: 24px;
+        }
+
+        .sidebar .settings svg {
+            color: black;
+            opacity: 0.2;
+        }
+
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            gap: 24px;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .greeting {
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .greeting h1 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 32px;
+            color: var(--dark-blue);
+            margin: 0;
+        }
+
+        .greeting p {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 16px;
+            color: var(--dark-blue);
+            margin: 0;
+        }
+
+        .search-bar {
+            width: 309px;
+            height: 48px;
+            background: #ffffff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 16px;
+            color: #72777A;
+            width: 100%;
+            outline: none;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+        }
+
+        .left-column, .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 18px;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .course-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .course-card {
+            padding: 18px 16px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            box-sizing: border-box;
+        }
+
+        .course-card.python { background-color: #CFDDFA; }
+        .course-card.network-lab { background-color: #F9E6D0; }
+        .course-card.compiler { background-color: #CBEFF9; }
+        .course-card.graphics { background-color: #FBE0F3; }
+        .course-card.economics { background-color: #CEF4E5; }
+
+        .icon-wrapper {
+            padding: 8px;
+            border-radius: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .course-card.python .icon-wrapper { background-color: #EAF0FD; }
+        .course-card.network-lab .icon-wrapper { background-color: #FDF4EA; }
+        .course-card.compiler .icon-wrapper { background-color: #EAF9FC; }
+        .course-card.graphics .icon-wrapper { background-color: #FFF2FD; }
+        .course-card.economics .icon-wrapper { background-color: #E7FBF5; }
+
+        .course-title {
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .course-card.python .course-title { color: #4270C3; }
+        .course-card.network-lab .course-title { color: #CD7015; }
+        .course-card.compiler .course-title { color: #219BBC; }
+        .course-card.graphics .course-title { color: #D74BBF; }
+        .course-card.economics .course-title { color: #339B57; }
+
+        .attendance-stats {
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .attendance-label {
+            font-size: 10px;
+            font-weight: 500;
+            line-height: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .course-card.python .attendance-label { color: #4270C3; }
+        .course-card.network-lab .attendance-label { color: #CD7014; }
+        .course-card.compiler .attendance-label { color: #219BBC; }
+        .course-card.graphics .attendance-label { color: #D74BBF; }
+        .course-card.economics .attendance-label { color: #339B57; }
+
+        .attendance-values {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .attendance-values span {
+            font-size: 10px;
+            font-weight: 500;
+            line-height: 12px;
+        }
+
+        .course-card.python .attendance-values { background-color: #EAF0FD; }
+        .course-card.network-lab .attendance-values { background-color: #FCF4EB; }
+        .course-card.compiler .attendance-values { background-color: #EAF9FC; }
+        .course-card.graphics .attendance-values { background-color: #FFF2FD; }
+        .course-card.economics .attendance-values { background-color: #E7FBF5; }
+
+        .view-all-link {
+            display: flex;
+            align-items: center;
+            gap: 5.26px;
+            color: var(--primary-purple);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 14px;
+            text-decoration: none;
+            margin-top: 16px;
+        }
+
+        .card {
+            background-color: var(--light-gray);
+            border-radius: 20px;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        .cgpa-card {
+            min-height: 324px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cgpa-pill {
+            padding: 8px;
+            background: #EEEBFF;
+            border-radius: 8px;
+            color: var(--dark-purple-text);
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cgpa-graph {
+            position: relative;
+            height: 200px;
+            margin-top: 16px;
+        }
+
+        .graph-point-label {
+            padding: 5px 8px;
+            background: rgba(67, 24, 255, 0.1);
+            border-radius: 58px;
+            color: var(--dark-purple-text);
+            font-size: 12px;
+            font-weight: 500;
+            position: absolute;
+        }
+
+        .graph-points {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .graph-point-label:nth-child(1) { left: 25px; top: 182px; }
+        .graph-point-label:nth-child(2) { left: 164.5px; top: 139px; }
+        .graph-point-label:nth-child(3) { left: 306px; top: 186px; }
+        .graph-point-label:nth-child(4) { left: 445.5px; top: 149px; }
+        .graph-point-label:nth-child(5) { left: 577.5px; top: 174px; }
+        .graph-point-label:nth-child(6) { left: 725.5px; top: 137px; }
+
+        .semester-labels {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            margin-top: 16px;
+        }
+
+        .semester-label {
+            color: var(--dark-purple-text);
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 22px 30px;
+            box-sizing: border-box;
+            gap: 14px;
+        }
+
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-info h2 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 32px;
+            color: var(--dark-blue);
+            margin: 0;
+        }
+
+        .profile-info p {
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 12px;
+            color: var(--dark-blue);
+            margin: 0;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 38px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 500;
+            line-height: 12px;
+            color: var(--light-blue);
+        }
+
+        .stat-value {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 21.13px;
+            font-weight: 700;
+            line-height: 28.18px;
+            color: var(--dark-blue);
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        /* Attendance Card Styles */
+        .attendance-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background-color: var(--light-gray);
+            border-radius: 17.55px;
+        }
+
+        .attendance-chart-container {
+            position: relative;
+            width: 200px;
+            height: 100px;
+            overflow: hidden;
+        }
+
+        .gauge-dots {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at center, transparent 75px, var(--light-gray) 75px, var(--light-gray) 80px, transparent 80px),
+                         conic-gradient(from 180deg at 50% 100%,
+                                 var(--gauge-green) 0deg, var(--gauge-green) 55deg,
+                                 var(--gauge-orange) 55deg, var(--gauge-orange) 105deg,
+                                 var(--gauge-red) 105deg, var(--gauge-red) 180deg
+                         );
+            transform: rotate(-90deg);
+        }
+
+        .gauge-inner-circle {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            top: 20px;
+            left: 20px;
+        }
+
+        .gauge-indicator {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--gauge-dot-color);
+            border: 2px solid var(--gauge-orange);
+            transform-origin: 0 90px;
+            transform: translateX(-50%) rotate(118.8deg); /* 66% of 180deg */
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            z-index: 3;
+        }
+
+        .score-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            z-index: 2;
+        }
+
+        .attendance-score {
+            font-size: 40px;
+            font-weight: 600;
+            color: #242424;
+            text-align: center;
+            margin-top: 0;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .attendance-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .attendance-text {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            color: #242424;
+            line-height: 12px;
+        }
+
+        .attendance-date {
+            text-align: center;
+            font-size: 10px;
+            font-weight: 500;
+            color: #7A7A7A;
+            line-height: 12px;
+        }
+
+        .stats-button {
+            background-color: #EAEAEA;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6.25px;
+            font-size: 10px;
+            font-weight: 500;
+            color: #7A7A7A;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .list-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .list-icon-bg {
+            padding: 8px;
+            background: var(--white);
+            border-radius: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .item-title {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 14px;
+            color: var(--dark-blue);
+        }
+
+        .item-date {
+            font-size: 10px;
+            font-weight: 500;
+            line-height: 12px;
+            color: var(--light-blue);
+        }
+
+        .calendar-card {
+            padding: 8.8px;
+            border-radius: 13.15px;
+            background-color: var(--light-gray);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 7px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            color: #6C7072;
+            font-size: 9.86px;
+            font-weight: 400;
+            line-height: 9.86px;
+        }
+
+        .calendar-date {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background-color: var(--white);
+            color: var(--dark-blue);
+            font-size: 11.5px;
+            font-weight: 400;
+        }
+
+        .calendar-date.active {
+            background-color: var(--red);
+            color: var(--white);
+        }
+
+        .calendar-date.current {
+            background-color: var(--dark-purple-text);
+            color: var(--white);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .bottom-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card{
+          margin-left: 49%;
+          position: absolute;
+          margin-top: 2.5%;
+        }
+        .section-titles {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .img2{
+          width: 78%;
+          height: 60%;
+          margin-top: 4%;
+        }
+        .class-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .class-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .class-number {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .class-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .class-name {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .class-time {
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--light-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+      <img class="group" src="Menu1.jpg">
+    </div>
+    <div class="content-area">
+        <div class="top-header">
+            <div class="greeting">
+                <h1>Hi Adarsh</h1>
+                <p>Welcome to your dashboard</p>
+            </div> 
+            <div style="font-size: 24px; font-weight: 700; font-family: 'Inter', sans-serif;position: absolute; margin-left: 70%; margin-top: 11%;" >Resource hub</div>
+            <img src="Frame 2087324839.jpg" style="position: absolute; margin-left: 70%; margin-top: 65%;">
+            <img src="Medium_Transactions.jpg" style="position: absolute; margin-left: 70%; margin-top: 122%;">
+        </div>
+
+        <div class="main-grid">
+            <div class="left-column">
+                <div class="course-cards-section">
+                        <img src="Frame 2087324831.jpg">
+                        <img src="Frame 48095912.jpg" >
+                        <img src="Frame 2087324849.jpg" style="margin-top: 7%;">
+                </div>
+            </div>
+        </div>
+</body>
+</html>

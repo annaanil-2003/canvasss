@@ -1,0 +1,128 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: white;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;   /* keeps content centered */
+  padding: 20px;
+  text-align: center;
+}
+
+/* Logo */
+.img1 {
+  width: 40%;
+  margin-bottom: 20px;
+}
+
+/* Headings */
+.head1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.para1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1D1B20;
+  margin-bottom: 25px;
+}
+
+/* Input boxes */
+.box {
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid #E3E5E5;
+  font-size: 1.1rem;
+  padding-left: 10px;
+  font-weight: 100;
+  color: #72777A;
+  margin-bottom: 15px;
+}
+
+/* Checkbox */
+.remember {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin: 15px 0;
+  color: #1D1B20;
+}
+
+.box1 {
+  width: 16px;
+  height: 16px;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  height: 50px;
+  background-color: #6B4EFF;
+  color: white;
+  border-radius: 30px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* ✅ Responsive adjustments */
+@media (max-width: 768px) {
+  .head1 {
+    font-size: 1.6rem;
+  }
+
+  .para1 {
+    font-size: 1rem;
+  }
+
+  .box {
+    font-size: 1rem;
+    height: 45px;
+  }
+
+  .btn {
+    height: 45px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .head1 {
+    font-size: 1.4rem;
+  }
+
+  .para1 {
+    font-size: 0.9rem;
+  }
+
+  .box {
+    font-size: 0.9rem;
+    height: 40px;
+  }
+
+  .btn {
+    height: 40px;
+    font-size: 0.9rem;
+  }
+}

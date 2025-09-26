@@ -1,0 +1,137 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #fff;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.box {
+  width: 96px;
+  height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.box img {
+  margin-bottom: 20px;
+}
+
+/* Content Area */
+.content-area {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Top Header */
+
+.greeting h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.greeting p {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1B2559;
+}
+
+/* Search and User */
+.search-container {
+  margin-left: 75%;
+}
+
+.search-bar {
+  display: flex;
+  margin-left: 25%;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+.user-img {
+  margin-left: 75%;
+  margin-top: 2%;
+}
+.notification-img{
+    margin-top: 2%;
+    margin-left: 75%;
+}
+
+/* Main Grid */
+
+
+/* Courses Section */
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+   margin-top: -45%;
+}
+
+.view-all-link {
+  text-decoration: none;
+  font-weight: 700;
+  color: #4318FF;
+  position: absolute;
+}
+
+/* Row Cards: CGPA + Today's Classes */
+.row-cards {
+  display: flex;
+  gap: 20px;
+ 
+}
+
+
+
+.section-titles {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* Today's Classes List */
+.class-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.class-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .row-cards {
+    flex-direction: column;
+  }
+}
